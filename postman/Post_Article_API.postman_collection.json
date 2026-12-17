@@ -1,0 +1,148 @@
+{
+  "info": {
+    "name": "Post Article API - Sharing Vision",
+    "description": "Postman collection covering all 5 Article microservice endpoints plus a validation-error test case.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8080",
+      "type": "string"
+    },
+    {
+      "key": "article_id",
+      "value": "1",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Create Article",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Designing Resilient REST APIs in Go\",\n  \"content\": \"Building a reliable HTTP service starts with explicit contracts, predictable error payloads, and strict input validation at the boundary. In Go, the standard library net/http package already provides method-aware routing, context cancellation, and graceful shutdown hooks without pulling in a sprawling framework.\",\n  \"category\": \"Engineering\",\n  \"status\": \"publish\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/article/",
+          "host": ["{{base_url}}"],
+          "path": ["article", ""]
+        },
+        "description": "Creates a new article. Returns 201 Created with an empty JSON object {}."
+      }
+    },
+    {
+      "name": "2. List Articles (Paginated)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/article/10/0",
+          "host": ["{{base_url}}"],
+          "path": ["article", "10", "0"]
+        },
+        "description": "Returns articles with limit=10 and offset=0."
+      }
+    },
+    {
+      "name": "3. Get Article by ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/article/{{article_id}}",
+          "host": ["{{base_url}}"],
+          "path": ["article", "{{article_id}}"]
+        },
+        "description": "Returns a single article matching the requested ID."
+      }
+    },
+    {
+      "name": "4. Update Article (PUT)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Designing Resilient REST APIs in Go (Updated)\",\n  \"content\": \"Building a reliable HTTP service starts with explicit contracts, predictable error payloads, and strict input validation at the boundary. Keep handlers thin: decode JSON, validate fields, delegate persistence to a small repository interface, and map domain errors to accurate status codes.\",\n  \"category\": \"Engineering\",\n  \"status\": \"draft\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/article/{{article_id}}",
+          "host": ["{{base_url}}"],
+          "path": ["article", "{{article_id}}"]
+        },
+        "description": "Updates an existing article by ID (also accepts PATCH and POST). Returns 200 OK with {}."
+      }
+    },
+    {
+      "name": "4b. Move Article to Thrash",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Designing Resilient REST APIs in Go (Updated)\",\n  \"content\": \"Building a reliable HTTP service starts with explicit contracts, predictable error payloads, and strict input validation at the boundary. Keep handlers thin: decode JSON, validate fields, delegate persistence to a small repository interface, and map domain errors to accurate status codes.\",\n  \"category\": \"Engineering\",\n  \"status\": \"thrash\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/article/{{article_id}}",
+          "host": ["{{base_url}}"],
+          "path": ["article", "{{article_id}}"]
+        },
+        "description": "Updates article status to 'thrash' so it appears under the Trashed tab."
+      }
+    },
+    {
+      "name": "5. Delete Article",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/article/{{article_id}}",
+          "host": ["{{base_url}}"],
+          "path": ["article", "{{article_id}}"]
+        },
+        "description": "Permanently deletes an article by ID. Returns 200 OK with {}."
+      }
+    },
+    {
+      "name": "Validation Error Example",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Too short\",\n  \"content\": \"Under 200 characters.\",\n  \"category\": \"Go\",\n  \"status\": \"invalid\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/article/",
+          "host": ["{{base_url}}"],
+          "path": ["article", ""]
+        },
+        "description": "Demonstrates 400 Bad Request field-level validation errors for title, content, category, and status."
+      }
+    }
+  ]
+}

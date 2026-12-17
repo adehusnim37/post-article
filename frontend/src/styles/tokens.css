@@ -1,0 +1,45 @@
+:root {
+  /* Paper & ink palette */
+  --paper: #f8f6f1;
+  --paper-raised: #ffffff;
+  --paper-hover: #f1ede4;
+  --paper-subtle: #efebe2;
+
+  --ink: #191816;
+  --ink-secondary: #545047;
+  --ink-muted: #676258;
+
+  --rule: #e2dcd0;
+  --rule-strong: #c9c1b2;
+
+  /* Single editorial accent: oxblood / vermilion */
+  --accent: #9e2a2b;
+  --accent-hover: #7f1f20;
+  --accent-tint: #f6e8e8;
+  --accent-ink: #ffffff;
+
+  /* Semantic restraint */
+  --ok-ink: #27593d;
+  --danger: #9e2a2b;
+
+  /* Typography */
+  --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Instrument Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Layout & measure */
+  --container-wide: 980px;
+  --container-editor: 740px;
+  --container-read: 68ch;
+
+  /* Radii — crisp print geometry */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+
+  /* Motion — exponential ease-out */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 140ms;
+  --dur-med: 260ms;
+
+  /* Soft offset elevation (used only for overlays/toast) */
+  --shadow-float: 0 10px 28px -8px rgba(25, 24, 22, 0.16), 0 2px 6px rgba(25, 24, 22, 0.06);
+}

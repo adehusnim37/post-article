@@ -1,0 +1,14 @@
+# Environment files
+.env
+backend/.env
+frontend/.env
+
+# Build artifacts
+backend/bin/
+frontend/dist/
+
+# Dependencies
+frontend/node_modules/
+
+# OS
+.DS_Store
