@@ -39,17 +39,19 @@ export function AddNewPage() {
       </Link>
 
       <div className="page-header">
-        <div>
+        <div className="page-header-copy">
           <h1 className="page-title">Add New</h1>
         </div>
       </div>
 
-      <ArticleForm
-        submitting={submitting}
-        serverError={serverError}
-        serverFieldErrors={serverFieldErrors}
-        onSubmit={(input) => void handleSubmit(input)}
-      />
+      <div className="panel panel--padded">
+        <ArticleForm
+          submitting={submitting}
+          serverError={serverError}
+          serverFieldErrors={serverFieldErrors}
+          onSubmit={(input) => void handleSubmit(input)}
+        />
+      </div>
     </Layout>
   );
 }

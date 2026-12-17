@@ -120,7 +120,6 @@ func (r *MySQLArticleRepository) Update(ctx context.Context, id int, input model
 		return nil
 	}
 
-	// MySQL reports 0 affected rows when values are unchanged; verify existence explicitly.
 	var exists int
 	err = r.db.QueryRowContext(ctx, `SELECT 1 FROM posts WHERE Id = ?`, id).Scan(&exists)
 	if errors.Is(err, sql.ErrNoRows) {

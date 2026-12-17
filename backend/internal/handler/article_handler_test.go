@@ -105,7 +105,6 @@ func TestArticleCRUDAndPagination(t *testing.T) {
 	repo := newMemoryRepo()
 	mux := newTestMux(repo)
 
-	// 1. Create two articles via POST /article/
 	for _, status := range []string{"publish", "draft"} {
 		body, _ := json.Marshal(validPayload(status))
 		req := httptest.NewRequest(http.MethodPost, "/article/", bytes.NewReader(body))
@@ -119,7 +118,6 @@ func TestArticleCRUDAndPagination(t *testing.T) {
 		}
 	}
 
-	// 2. List with limit & offset via GET /article/<limit>/<offset>
 	req := httptest.NewRequest(http.MethodGet, "/article/1/0", nil)
 	rec := httptest.NewRecorder()
 	mux.ServeHTTP(rec, req)
@@ -134,7 +132,6 @@ func TestArticleCRUDAndPagination(t *testing.T) {
 		t.Fatalf("expected 1 newest article (id=2), got %+v", list)
 	}
 
-	// 3. Get single article via GET /article/<id>
 	req = httptest.NewRequest(http.MethodGet, "/article/1", nil)
 	rec = httptest.NewRecorder()
 	mux.ServeHTTP(rec, req)
@@ -149,7 +146,6 @@ func TestArticleCRUDAndPagination(t *testing.T) {
 		t.Fatalf("unexpected article: %+v", single)
 	}
 
-	// 4. Update article via PUT /article/<id> to thrash
 	updated := validPayload("thrash")
 	updated.Title = "Updated Resilient REST APIs in Go"
 	body, _ := json.Marshal(updated)
@@ -163,7 +159,6 @@ func TestArticleCRUDAndPagination(t *testing.T) {
 		t.Fatalf("expected empty JSON object, got %s", rec.Body.String())
 	}
 
-	// Verify PATCH and POST update also succeed
 	for _, method := range []string{http.MethodPatch, http.MethodPost} {
 		req = httptest.NewRequest(method, "/article/1", bytes.NewReader(body))
 		rec = httptest.NewRecorder()
@@ -173,7 +168,6 @@ func TestArticleCRUDAndPagination(t *testing.T) {
 		}
 	}
 
-	// 5. Delete article via DELETE /article/<id>
 	req = httptest.NewRequest(http.MethodDelete, "/article/1", nil)
 	rec = httptest.NewRecorder()
 	mux.ServeHTTP(rec, req)
@@ -181,7 +175,6 @@ func TestArticleCRUDAndPagination(t *testing.T) {
 		t.Fatalf("expected 200, got %d", rec.Code)
 	}
 
-	// Confirm deleted returns 404
 	req = httptest.NewRequest(http.MethodGet, "/article/1", nil)
 	rec = httptest.NewRecorder()
 	mux.ServeHTTP(rec, req)
@@ -197,7 +190,7 @@ func TestArticleValidationErrors(t *testing.T) {
 		Title:    "Too short",
 		Content:  "Way under two hundred characters.",
 		Category: "Go",
-		Status:   "trash", // spec strictly requires "thrash"
+		Status:   "trash",
 	}
 	body, _ := json.Marshal(bad)
 	req := httptest.NewRequest(http.MethodPost, "/article/", bytes.NewReader(body))
@@ -225,7 +218,6 @@ func TestArticleValidationErrors(t *testing.T) {
 func TestInvalidPathParamsAndEmptyList(t *testing.T) {
 	mux := newTestMux(newMemoryRepo())
 
-	// Empty list returns [] instead of null
 	req := httptest.NewRequest(http.MethodGet, "/article/10/0", nil)
 	rec := httptest.NewRecorder()
 	mux.ServeHTTP(rec, req)

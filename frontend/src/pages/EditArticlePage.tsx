@@ -89,38 +89,48 @@ export function EditArticlePage() {
       </Link>
 
       <div className="page-header">
-        <div>
-          <h1 className="page-title">Edit Article</h1>
+        <div className="page-header-copy">
+          <div className="page-title-row">
+            <h1 className="page-title">Edit Article</h1>
+            {article && (
+              <span className={`badge badge--${article.status}`}>{STATUS_LABELS[article.status]}</span>
+            )}
+          </div>
         </div>
       </div>
 
-      {loading ? (
-        <div className="state-block" aria-live="polite">
-          <p className="state-text">Loading article…</p>
-        </div>
-      ) : loadError || !article ? (
-        <div className="state-block">
-          <h2 className="state-title">Article unavailable</h2>
-          <p className="state-text">{loadError ?? 'Unable to find the requested article.'}</p>
-          <Link to="/" className="btn btn--secondary">
-            Return to All Posts
-          </Link>
-        </div>
-      ) : (
-        <ArticleForm
-          key={article.id}
-          initialValues={{
-            title: article.title,
-            content: article.content,
-            category: article.category,
-          }}
-          currentStatusLabel={STATUS_LABELS[article.status]}
-          submitting={submitting}
-          serverError={serverError}
-          serverFieldErrors={serverFieldErrors}
-          onSubmit={(input) => void handleSubmit(input)}
-        />
-      )}
+      <div className="panel panel--padded">
+        {loading ? (
+          <div className="skeleton-stack" aria-live="polite" aria-label="Loading article">
+            <div className="skeleton-bar skeleton-bar--heading" />
+            <div className="skeleton-bar skeleton-bar--short" />
+            <div className="skeleton-bar skeleton-bar--line" />
+            <div className="skeleton-bar skeleton-bar--line" />
+            <div className="skeleton-bar skeleton-bar--short" />
+          </div>
+        ) : loadError || !article ? (
+          <div className="state-block">
+            <h2 className="state-title">Article unavailable</h2>
+            <p className="state-text">{loadError ?? 'Unable to find the requested article.'}</p>
+            <Link to="/" className="btn btn--secondary">
+              Return to All Posts
+            </Link>
+          </div>
+        ) : (
+          <ArticleForm
+            key={article.id}
+            initialValues={{
+              title: article.title,
+              content: article.content,
+              category: article.category,
+            }}
+            submitting={submitting}
+            serverError={serverError}
+            serverFieldErrors={serverFieldErrors}
+            onSubmit={(input) => void handleSubmit(input)}
+          />
+        )}
+      </div>
     </Layout>
   );
 }

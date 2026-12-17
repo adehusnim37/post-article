@@ -1,8 +1,3 @@
--- Backend Test - Point 1: Manual database & table creation
--- Creates database `article` and table `posts` with the exact column specification.
--- Usage:
---   mysql -u root -p < database/manual_init.sql
-
 CREATE DATABASE IF NOT EXISTS `article`
   CHARACTER SET utf8mb4
   COLLATE utf8mb4_unicode_ci;

@@ -2,7 +2,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react
 import { Link, useSearchParams } from 'react-router-dom';
 import { ApiError, deleteArticle, listAllArticles, updateArticle } from '../api/articles';
 import { ConfirmDialog } from '../components/ConfirmDialog';
-import { EditIcon, TrashIcon } from '../components/Icons';
+import { EditIcon, PlusIcon, TrashIcon } from '../components/Icons';
 import { Layout } from '../components/Layout';
 import type { Article, ArticleStatus } from '../types/article';
 
@@ -194,10 +194,11 @@ export function AllPostsPage() {
   return (
     <Layout variant="wide">
       <div className="page-header">
-        <div>
+        <div className="page-header-copy">
           <h1 className="page-title">All Posts</h1>
         </div>
         <Link to="/new" className="btn btn--primary">
+          <PlusIcon />
           Add New
         </Link>
       </div>
@@ -205,122 +206,130 @@ export function AllPostsPage() {
       {error && (
         <div className="alert-banner" role="alert">
           <span>{error}</span>
-          <button type="button" className="btn btn--secondary" onClick={() => void loadArticles()}>
+          <button type="button" className="btn btn--secondary btn--sm" onClick={() => void loadArticles()}>
             Retry
           </button>
         </div>
       )}
 
-      <div className="tabs" role="tablist" aria-label="Article status">
-        {TABS.map((tab) => {
-          const isSelected = tab.key === activeTab;
-          return (
-            <button
-              key={tab.key}
-              ref={(el) => {
-                tabRefs.current[tab.key] = el;
-              }}
-              type="button"
-              role="tab"
-              id={`tab-${tab.key}`}
-              aria-selected={isSelected}
-              aria-controls={`panel-${tab.key}`}
-              className="tab-btn"
-              onClick={() => selectTab(tab.key)}
-            >
-              <span>{tab.label}</span>
-              <span className="tab-count">{counts[tab.key]}</span>
-            </button>
-          );
-        })}
-        <span
-          className="tab-indicator"
-          aria-hidden="true"
-          style={{
-            width: `${indicator.width}px`,
-            transform: `translateX(${indicator.left}px)`,
-          }}
-        />
-      </div>
+      <div className="panel">
+        <div className="tabs" role="tablist" aria-label="Article status">
+          {TABS.map((tab) => {
+            const isSelected = tab.key === activeTab;
+            return (
+              <button
+                key={tab.key}
+                ref={(el) => {
+                  tabRefs.current[tab.key] = el;
+                }}
+                type="button"
+                role="tab"
+                id={`tab-${tab.key}`}
+                aria-selected={isSelected}
+                aria-controls={`panel-${tab.key}`}
+                className="tab-btn"
+                onClick={() => selectTab(tab.key)}
+              >
+                <span>{tab.label}</span>
+                <span className="tab-count">{counts[tab.key]}</span>
+              </button>
+            );
+          })}
+          <span
+            className="tab-indicator"
+            aria-hidden="true"
+            style={{
+              width: `${indicator.width}px`,
+              transform: `translateX(${indicator.left}px)`,
+            }}
+          />
+        </div>
 
-      <section
-        id={`panel-${activeTab}`}
-        role="tabpanel"
-        aria-labelledby={`tab-${activeTab}`}
-      >
-        {loading ? (
-          <div className="state-block" aria-live="polite">
-            <p className="state-text">Loading articles…</p>
-          </div>
-        ) : visible.length === 0 ? (
-          <div className="state-block">
-            <h2 className="state-title">{currentTabMeta.emptyTitle}</h2>
-            <p className="state-text">{currentTabMeta.emptyBody}</p>
-            {activeTab !== 'thrash' && (
-              <Link to="/new" className="btn btn--secondary">
-                Write an article
-              </Link>
-            )}
-          </div>
-        ) : (
-          <div className="table-wrap">
-            <table className="posts-table">
-              <thead>
-                <tr>
-                  <th scope="col">Title</th>
-                  <th scope="col" className="col-category">
-                    Category
-                  </th>
-                  <th scope="col">Action</th>
-                </tr>
-              </thead>
-              <tbody>
-                {visible.map((article) => {
-                  const isBusy = busyId === article.id;
-                  const trashLabel =
-                    article.status === 'thrash'
-                      ? `Delete "${article.title}" permanently`
-                      : `Move "${article.title}" to trash`;
-                  return (
-                    <tr key={article.id}>
-                      <td>
-                        <Link to={`/edit/${article.id}`} className="post-row-title">
-                          {article.title}
-                        </Link>
-                      </td>
-                      <td className="col-category">
-                        <span className="post-row-category">{article.category}</span>
-                      </td>
-                      <td>
-                        <div className="row-actions">
-                          <Link
-                            to={`/edit/${article.id}`}
-                            className="icon-btn"
-                            aria-label={`Edit "${article.title}"`}
-                            title="Edit article"
-                          >
-                            <EditIcon />
+        <section
+          id={`panel-${activeTab}`}
+          role="tabpanel"
+          aria-labelledby={`tab-${activeTab}`}
+        >
+          {loading ? (
+            <div className="skeleton-list" aria-live="polite" aria-label="Loading articles">
+              {[0, 1, 2, 3].map((row) => (
+                <div key={row} className="skeleton-row">
+                  <div className="skeleton-bar skeleton-bar--title" />
+                  <div className="skeleton-bar skeleton-bar--cat" />
+                  <div className="skeleton-bar skeleton-bar--act" />
+                </div>
+              ))}
+            </div>
+          ) : visible.length === 0 ? (
+            <div className="state-block">
+              <h2 className="state-title">{currentTabMeta.emptyTitle}</h2>
+              <p className="state-text">{currentTabMeta.emptyBody}</p>
+              {activeTab !== 'thrash' && (
+                <Link to="/new" className="btn btn--primary btn--sm">
+                  Write an article
+                </Link>
+              )}
+            </div>
+          ) : (
+            <div className="table-wrap">
+              <table className="posts-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Title</th>
+                    <th scope="col" className="col-category">
+                      Category
+                    </th>
+                    <th scope="col">Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {visible.map((article) => {
+                    const isBusy = busyId === article.id;
+                    const trashLabel =
+                      article.status === 'thrash'
+                        ? `Delete "${article.title}" permanently`
+                        : `Move "${article.title}" to trash`;
+                    return (
+                      <tr key={article.id}>
+                        <td>
+                          <Link to={`/edit/${article.id}`} className="post-row-title">
+                            {article.title}
                           </Link>
-                          <button
-                            type="button"
-                            className="icon-btn icon-btn--danger"
-                            aria-label={trashLabel}
-                            title={article.status === 'thrash' ? 'Delete permanently' : 'Move to trash'}
-                            disabled={isBusy}
-                            onClick={() => void handleTrashClick(article)}
-                          >
-                            <TrashIcon />
-                          </button>
-                        </div>
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
-        )}
-      </section>
+                        </td>
+                        <td className="col-category">
+                          <span className="badge">{article.category}</span>
+                        </td>
+                        <td>
+                          <div className="row-actions">
+                            <Link
+                              to={`/edit/${article.id}`}
+                              className="icon-btn"
+                              aria-label={`Edit "${article.title}"`}
+                              title="Edit article"
+                            >
+                              <EditIcon />
+                            </Link>
+                            <button
+                              type="button"
+                              className="icon-btn icon-btn--danger"
+                              aria-label={trashLabel}
+                              title={article.status === 'thrash' ? 'Delete permanently' : 'Move to trash'}
+                              disabled={isBusy}
+                              onClick={() => void handleTrashClick(article)}
+                            >
+                              <TrashIcon />
+                            </button>
+                          </div>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </section>
+      </div>
 
       {toast && (
         <div className="toast" role="status" aria-live="polite">

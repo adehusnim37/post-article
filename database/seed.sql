@@ -1,6 +1,3 @@
--- Optional sample data for testing the API and frontend dashboard.
--- Every record satisfies backend validation (title >= 20, content >= 200, category >= 3).
-
 USE `article`;
 
 INSERT INTO `posts` (`Title`, `Content`, `Category`, `Status`) VALUES

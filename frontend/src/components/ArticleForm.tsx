@@ -7,7 +7,6 @@ interface ArticleFormProps {
     content: string;
     category: string;
   };
-  currentStatusLabel?: string;
   submitting: ArticleStatus | null;
   serverError: string | null;
   serverFieldErrors?: FieldErrors;
@@ -42,7 +41,6 @@ function validateLocal(title: string, content: string, category: string): FieldE
 
 export function ArticleForm({
   initialValues,
-  currentStatusLabel,
   submitting,
   serverError,
   serverFieldErrors,
@@ -198,7 +196,6 @@ export function ArticleForm({
         >
           {submitting === 'draft' ? 'Saving draft…' : 'Draft'}
         </button>
-        {currentStatusLabel && <span className="form-status-note">Currently: {currentStatusLabel}</span>}
       </div>
     </form>
   );

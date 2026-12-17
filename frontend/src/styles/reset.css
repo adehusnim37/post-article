@@ -5,8 +5,8 @@
 }
 
 html {
-  background-color: var(--paper);
-  color: var(--ink);
+  background-color: var(--bg-canvas);
+  color: var(--text);
   font-family: var(--font-sans);
   font-size: 16px;
   line-height: 1.5;
@@ -18,14 +18,14 @@ html {
 body {
   margin: 0;
   min-height: 100vh;
-  background-color: var(--paper);
-  color: var(--ink);
+  background-color: var(--bg-canvas);
+  color: var(--text);
   caret-color: var(--accent);
 }
 
 ::selection {
-  background-color: var(--accent-tint);
-  color: var(--ink);
+  background-color: var(--accent-soft);
+  color: var(--text);
 }
 
 :focus-visible {
@@ -35,8 +35,8 @@ body {
 
 a {
   color: inherit;
-  text-decoration-color: var(--rule-strong);
-  text-underline-offset: 0.22em;
+  text-decoration-color: var(--border-strong);
+  text-underline-offset: 0.2em;
 }
 
 button,
@@ -62,10 +62,4 @@ h1,
 h2,
 h3 {
   text-wrap: balance;
-}
-
-/* Subtle themed scrollbars */
-* {
-  scrollbar-width: thin;
-  scrollbar-color: var(--rule-strong) transparent;
 }

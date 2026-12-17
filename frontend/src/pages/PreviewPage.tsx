@@ -69,7 +69,7 @@ export function PreviewPage() {
   return (
     <Layout variant="read">
       <div className="page-header">
-        <div>
+        <div className="page-header-copy">
           <h1 className="page-title">Preview</h1>
           {!loading && published.length > 0 && (
             <p className="page-subtitle">
@@ -83,25 +83,37 @@ export function PreviewPage() {
       {error && (
         <div className="alert-banner" role="alert">
           <span>{error}</span>
-          <button type="button" className="btn btn--secondary" onClick={() => void loadPublished()}>
+          <button type="button" className="btn btn--secondary btn--sm" onClick={() => void loadPublished()}>
             Retry
           </button>
         </div>
       )}
 
       {loading ? (
-        <div className="state-block" aria-live="polite">
-          <p className="state-text">Loading published articles…</p>
+        <div className="blog-stream" aria-live="polite" aria-label="Loading published articles">
+          {[0, 1].map((card) => (
+            <div key={card} className="blog-entry">
+              <div className="skeleton-stack">
+                <div className="skeleton-bar skeleton-bar--cat" />
+                <div className="skeleton-bar skeleton-bar--heading" />
+                <div className="skeleton-bar skeleton-bar--line" />
+                <div className="skeleton-bar skeleton-bar--line" />
+                <div className="skeleton-bar skeleton-bar--short" />
+              </div>
+            </div>
+          ))}
         </div>
       ) : published.length === 0 ? (
-        <div className="state-block">
-          <h2 className="state-title">Nothing published yet</h2>
-          <p className="state-text">
-            Only articles with status Publish appear in the blog preview.
-          </p>
-          <Link to="/new" className="btn btn--primary">
-            Write your first article
-          </Link>
+        <div className="panel">
+          <div className="state-block">
+            <h2 className="state-title">Nothing published yet</h2>
+            <p className="state-text">
+              Only articles with status Publish appear in the blog preview.
+            </p>
+            <Link to="/new" className="btn btn--primary">
+              Write your first article
+            </Link>
+          </div>
         </div>
       ) : (
         <>
@@ -113,13 +125,8 @@ export function PreviewPage() {
                 <article key={article.id} className="blog-entry">
                   <h2 className="blog-entry-title">{article.title}</h2>
                   <div className="blog-entry-meta">
-                    <span className="blog-entry-category">{article.category}</span>
-                    {dateLabel && (
-                      <>
-                        <span className="meta-sep" aria-hidden="true" />
-                        <time dateTime={article.created_date}>{dateLabel}</time>
-                      </>
-                    )}
+                    <span className="badge">{article.category}</span>
+                    {dateLabel && <time dateTime={article.created_date}>{dateLabel}</time>}
                   </div>
                   <div className="blog-entry-body">
                     {paragraphs.length > 0 ? (

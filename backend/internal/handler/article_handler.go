@@ -13,7 +13,7 @@ import (
 	"post-article-backend/internal/validator"
 )
 
-const maxBodyBytes = 1 << 20 // 1 MiB
+const maxBodyBytes = 1 << 20
 
 type ArticleHandler struct {
 	repo   repository.ArticleRepository
@@ -174,7 +174,6 @@ func decodeInput(r *http.Request) (model.ArticleInput, error) {
 	if err := dec.Decode(&input); err != nil {
 		return model.ArticleInput{}, err
 	}
-	// Reject trailing tokens after the JSON object.
 	if err := dec.Decode(&struct{}{}); err != io.EOF {
 		return model.ArticleInput{}, errors.New("unexpected trailing data")
 	}

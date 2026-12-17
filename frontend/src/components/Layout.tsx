@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { Link, NavLink } from 'react-router-dom';
+import { FileTextIcon } from './Icons';
 
 interface LayoutProps {
   variant?: 'wide' | 'editor' | 'read';
@@ -14,9 +15,11 @@ export function Layout({ variant = 'wide', children }: LayoutProps) {
     <div className="shell">
       <header className="topbar">
         <div className="topbar-inner">
-          <Link to="/" className="brand" aria-label="Folio — All Posts">
-            Folio
-            <span className="brand-mark" aria-hidden="true" />
+          <Link to="/" className="brand" aria-label="Post Article — All Posts">
+            <span className="brand-icon" aria-hidden="true">
+              <FileTextIcon />
+            </span>
+            <span>Post Article</span>
           </Link>
 
           <nav className="nav" aria-label="Primary">

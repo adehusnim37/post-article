@@ -63,9 +63,6 @@ export async function listArticlesPage(limit: number, offset: number): Promise<A
   return request<Article[]>(`/article/${limit}/${offset}`);
 }
 
-/**
- * Fetches every article using the backend's paginated `/article/<limit>/<offset>` endpoint.
- */
 export async function listAllArticles(): Promise<Article[]> {
   const pageSize = 100;
   const collected: Article[] = [];
